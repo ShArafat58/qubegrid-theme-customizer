@@ -34,8 +34,6 @@ export const defaultTheme: Theme = {
       "sky-band-collar-shirt",
       "everyday-tote",
       "amber-wool-sweater",
-      "slate-henley",
-      "leather-sandals",
     ],
   },
   footer: {

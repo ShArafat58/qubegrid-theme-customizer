@@ -31,7 +31,10 @@ export type FieldConfig<Values> =
       type: "links";
       addLabel: string;
     })
-  | (FieldBase<KeysOfType<Values, string[]>> & { type: "products" });
+  | (FieldBase<KeysOfType<Values, string[]>> & {
+      type: "products";
+      countName: KeysOfType<Values, number>;
+    });
 
 export const editorFields: {
   [Section in ThemeSection]: FieldConfig<ThemeSettings[Section]>[];
@@ -89,7 +92,12 @@ export const editorFields: {
       min: 1,
       max: products.length,
     },
-    { type: "products", name: "productIds", label: "Products" },
+    {
+      type: "products",
+      name: "productIds",
+      countName: "productCount",
+      label: "Products",
+    },
   ],
   footer: [
     { type: "textarea", name: "description", label: "Description" },

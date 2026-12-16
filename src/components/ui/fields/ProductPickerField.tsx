@@ -4,25 +4,36 @@ import { products } from "@/data/products";
 interface ProductPickerFieldProps {
   label: string;
   selectedIds: string[];
-  onChange: (selectedIds: string[]) => void;
+  visibleCount: number;
+  onChange: (selectedIds: string[], visibleCount: number) => void;
 }
 
 export function ProductPickerField({
   label,
   selectedIds,
+  visibleCount,
   onChange,
 }: ProductPickerFieldProps) {
-  const toggleProduct = (id: string) =>
-    onChange(
-      selectedIds.includes(id)
-        ? selectedIds.filter((selectedId) => selectedId !== id)
-        : [...selectedIds, id],
-    );
+  const shownCount = Math.min(visibleCount, selectedIds.length);
+
+  const toggleProduct = (id: string) => {
+    if (selectedIds.includes(id)) {
+      const remainingIds = selectedIds.filter(
+        (selectedId) => selectedId !== id,
+      );
+      onChange(
+        remainingIds,
+        Math.max(1, Math.min(visibleCount, remainingIds.length)),
+      );
+    } else {
+      onChange([...selectedIds, id], selectedIds.length + 1);
+    }
+  };
 
   return (
     <fieldset>
       <legend className="field-label">
-        {label} ({selectedIds.length} selected)
+        {label} ({selectedIds.length} selected, {shownCount} shown)
       </legend>
       <ul className="space-y-1">
         {products.map(({ id, name, price, image }) => (

@@ -106,7 +106,13 @@ export function FormRenderer<Values>({
           <ProductPickerField
             label={label}
             selectedIds={value as string[]}
-            onChange={handleChange}
+            visibleCount={values[field.countName] as number}
+            onChange={(productIds, productCount) =>
+              onChange({
+                [name]: productIds,
+                [field.countName]: productCount,
+              } as Partial<Values>)
+            }
           />
         );
     }
