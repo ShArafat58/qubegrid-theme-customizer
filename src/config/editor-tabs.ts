@@ -6,15 +6,16 @@ import {
   SlidersHorizontal,
   type LucideIcon,
 } from "lucide-react";
+import type { ThemeSection } from "@/types/theme";
 
 interface EditorTab {
-  id: string;
+  id: ThemeSection;
   label: string;
   description: string;
   icon: LucideIcon;
 }
 
-export const editorTabs = [
+export const editorTabs: EditorTab[] = [
   {
     id: "general",
     label: "General",
@@ -45,4 +46,4 @@ export const editorTabs = [
     description: "Update the description, social links, and copyright.",
     icon: PanelBottom,
   },
-] as const satisfies readonly EditorTab[];
+];

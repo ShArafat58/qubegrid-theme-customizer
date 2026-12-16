@@ -3,6 +3,10 @@
 
 @theme inline {
   --font-sans: var(--font-jakarta);
+  --color-store-primary: var(--store-primary);
+  --color-store-on-primary: var(--store-on-primary);
+  --color-store-secondary: var(--store-secondary);
+  --color-store-on-secondary: var(--store-on-secondary);
 }
 
 @theme {
