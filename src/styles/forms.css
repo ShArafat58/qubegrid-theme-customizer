@@ -1,0 +1,23 @@
+@utility field-label {
+  @apply mb-1.5 block text-sm font-medium;
+}
+
+@utility field-input {
+  @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm transition-colors placeholder:text-muted hover:border-muted/60 aria-invalid:border-danger;
+}
+
+@utility color-swatch {
+  @apply size-9.5 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-line bg-surface;
+
+  &::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  &::-webkit-color-swatch {
+    border: 0;
+  }
+
+  &::-moz-color-swatch {
+    border: 0;
+  }
+}

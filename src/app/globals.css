@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/animations.css";
+@import "../styles/forms.css";
 
 @theme inline {
   --font-sans: var(--font-jakarta);
@@ -18,6 +19,8 @@
   --color-muted: #666a60;
   --color-accent: #2a7560;
   --color-accent-soft: #e1eee6;
+  --color-danger: #b03a2e;
+  --color-danger-soft: #f9e4de;
 }
 
 @layer base {
