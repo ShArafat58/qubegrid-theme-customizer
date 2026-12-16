@@ -1,5 +1,5 @@
 import { editorFields } from "@/config/editor-fields";
-import { useTheme, useThemeDispatch } from "@/store/theme-context";
+import { useTheme, useThemeActions } from "@/store/theme-context";
 import type { ThemeSection } from "@/types/theme";
 import { FormRenderer } from "./FormRenderer";
 
@@ -9,15 +9,13 @@ export function SectionForm<Section extends ThemeSection>({
   section: Section;
 }) {
   const theme = useTheme();
-  const dispatch = useThemeDispatch();
+  const { edit } = useThemeActions();
 
   return (
     <FormRenderer
       fields={editorFields[section]}
       values={theme[section]}
-      onChange={(values) =>
-        dispatch({ type: "updateSection", section, values })
-      }
+      onChange={(values) => edit({ type: "updateSection", section, values })}
     />
   );
 }

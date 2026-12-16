@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { HEX_COLOR } from "@/lib/theme-validation";
 
 interface ColorFieldProps {
   id: string;
@@ -6,8 +7,6 @@ interface ColorFieldProps {
   value: string;
   onChange: (value: string) => void;
 }
-
-const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 
 export function ColorField({ id, label, value, onChange }: ColorFieldProps) {
   const [invalidDraft, setInvalidDraft] = useState<string | null>(null);

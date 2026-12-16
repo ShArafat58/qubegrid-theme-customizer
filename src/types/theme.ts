@@ -1,5 +1,11 @@
-export type StoreFontId =
-  "dm-sans" | "playfair-display" | "space-grotesk" | "hind-siliguri";
+export const STORE_FONT_IDS = [
+  "dm-sans",
+  "playfair-display",
+  "space-grotesk",
+  "hind-siliguri",
+] as const;
+
+export type StoreFontId = (typeof STORE_FONT_IDS)[number];
 
 export interface LinkItem {
   id: string;

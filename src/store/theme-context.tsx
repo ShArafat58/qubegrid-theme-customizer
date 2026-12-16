@@ -1,38 +1,60 @@
 "use client";
 
-import {
-  createContext,
-  use,
-  useReducer,
-  type Dispatch,
-  type ReactNode,
-} from "react";
+import { createContext, use, useMemo, useReducer, type ReactNode } from "react";
 import { defaultTheme } from "@/data/default-theme";
-import type { Theme } from "@/types/theme";
-import { themeReducer, type ThemeAction } from "./theme-reducer";
+import { loadTheme } from "@/lib/theme-storage";
+import {
+  createThemeHistory,
+  themeHistoryReducer,
+  type ThemeHistory,
+} from "./theme-history";
+import type { ThemeAction } from "./theme-reducer";
 
-const ThemeContext = createContext<Theme | null>(null);
-const ThemeDispatchContext = createContext<Dispatch<ThemeAction> | null>(null);
+interface ThemeActions {
+  edit: (action: ThemeAction) => void;
+  undo: () => void;
+  redo: () => void;
+}
+
+const ThemeHistoryContext = createContext<ThemeHistory | null>(null);
+const ThemeActionsContext = createContext<ThemeActions | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, dispatch] = useReducer(themeReducer, defaultTheme);
+  const [history, dispatch] = useReducer(themeHistoryReducer, null, () =>
+    createThemeHistory(loadTheme() ?? defaultTheme),
+  );
+
+  const actions = useMemo<ThemeActions>(
+    () => ({
+      edit: (action) =>
+        dispatch({ type: "edit", action, timestamp: Date.now() }),
+      undo: () => dispatch({ type: "undo" }),
+      redo: () => dispatch({ type: "redo" }),
+    }),
+    [],
+  );
 
   return (
-    <ThemeDispatchContext value={dispatch}>
-      <ThemeContext value={theme}>{children}</ThemeContext>
-    </ThemeDispatchContext>
+    <ThemeActionsContext value={actions}>
+      <ThemeHistoryContext value={history}>{children}</ThemeHistoryContext>
+    </ThemeActionsContext>
   );
 }
 
-export function useTheme() {
-  const theme = use(ThemeContext);
-  if (!theme) throw new Error("useTheme must be used inside ThemeProvider");
-  return theme;
+export function useThemeHistory() {
+  const history = use(ThemeHistoryContext);
+  if (!history)
+    throw new Error("useThemeHistory must be used inside ThemeProvider");
+  return history;
 }
 
-export function useThemeDispatch() {
-  const dispatch = use(ThemeDispatchContext);
-  if (!dispatch)
-    throw new Error("useThemeDispatch must be used inside ThemeProvider");
-  return dispatch;
+export function useTheme() {
+  return useThemeHistory().present;
+}
+
+export function useThemeActions() {
+  const actions = use(ThemeActionsContext);
+  if (!actions)
+    throw new Error("useThemeActions must be used inside ThemeProvider");
+  return actions;
 }
