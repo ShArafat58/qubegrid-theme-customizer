@@ -2,7 +2,10 @@ export const STORE_FONT_IDS = [
   "dm-sans",
   "playfair-display",
   "space-grotesk",
-  "hind-siliguri",
+  "montserrat",
+  "outfit",
+  "lora",
+  "cormorant-garamond",
 ] as const;
 
 export type StoreFontId = (typeof STORE_FONT_IDS)[number];
