@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "../styles/animations.css";
+
+@theme inline {
+  --font-sans: var(--font-jakarta);
+}
+
+@theme {
+  --color-cream: #faf6ec;
+  --color-surface: #fffcf5;
+  --color-canvas: #f1eadb;
+  --color-line: #e5dccb;
+  --color-ink: #1f2421;
+  --color-muted: #666a60;
+  --color-accent: #2a7560;
+  --color-accent-soft: #e1eee6;
+}
+
+@layer base {
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
