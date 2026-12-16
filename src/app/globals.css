@@ -19,6 +19,9 @@
   --color-muted: #666a60;
   --color-accent: #2a7560;
   --color-accent-soft: #e1eee6;
+  --color-accent-light: #9fd3bd;
+  --color-warning: #7a4a08;
+  --color-warning-soft: #fbecc9;
   --color-danger: #b03a2e;
   --color-danger-soft: #f9e4de;
 }
