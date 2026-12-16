@@ -1,5 +1,7 @@
 import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { IconButton } from "@/components/ui/IconButton";
+import { SortableList } from "@/components/ui/SortableList";
 import type { LinkItem } from "@/types/theme";
 
 interface LinkListFieldProps {
@@ -27,14 +29,13 @@ export function LinkListField({
     ]);
 
   return (
-    <fieldset>
+    <fieldset className="min-w-0">
       <legend className="field-label">{label}</legend>
-      <ul className="space-y-2">
-        {links.map((link, index) => (
-          <li
-            key={link.id}
-            className="rise-in flex items-center gap-2 rounded-xl border border-line bg-cream p-2"
-          >
+      <SortableList
+        items={links}
+        onReorder={onChange}
+        renderItem={(link, index) => (
+          <>
             <div className="min-w-0 flex-1 space-y-1.5">
               <input
                 aria-label={`Link ${index + 1} name`}
@@ -53,17 +54,15 @@ export function LinkListField({
                 className="field-input"
               />
             </div>
-            <button
-              type="button"
-              aria-label={`Remove ${link.label || `link ${index + 1}`}`}
+            <IconButton
+              variant="danger"
+              icon={Trash2}
+              label={`Remove ${link.label || `link ${index + 1}`}`}
               onClick={() => onChange(links.filter(({ id }) => id !== link.id))}
-              className="cursor-pointer rounded-lg p-2 text-muted transition-colors hover:bg-danger-soft hover:text-danger"
-            >
-              <Trash2 size={16} aria-hidden />
-            </button>
-          </li>
-        ))}
-      </ul>
+            />
+          </>
+        )}
+      />
       <Button variant="outline" onClick={addLink} className="mt-2 w-full">
         <Plus size={16} aria-hidden />
         {addLabel}

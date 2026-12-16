@@ -13,7 +13,7 @@ interface FieldBase<Name> {
 
 export type FieldConfig<Values> =
   | (FieldBase<KeysOfType<Values, string>> & {
-      type: "text" | "textarea" | "url";
+      type: "text" | "textarea" | "image";
       placeholder?: string;
     })
   | (FieldBase<KeysOfType<Values, string>> & { type: "color" })
@@ -52,7 +52,7 @@ export const editorFields: {
   ],
   header: [
     {
-      type: "url",
+      type: "image",
       name: "logoUrl",
       label: "Logo URL",
       placeholder: "https://example.com/logo.png",
@@ -71,13 +71,13 @@ export const editorFields: {
     { type: "text", name: "heading", label: "Heading" },
     { type: "textarea", name: "subheading", label: "Subheading" },
     {
-      type: "url",
+      type: "image",
       name: "backgroundImageUrl",
       label: "Background image URL",
       placeholder: "https://example.com/hero.jpg",
     },
     { type: "text", name: "buttonText", label: "Button text" },
-    { type: "url", name: "buttonUrl", label: "Button URL" },
+    { type: "text", name: "buttonUrl", label: "Button URL" },
   ],
   featuredProducts: [
     { type: "toggle", name: "enabled", label: "Show section" },

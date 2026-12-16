@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { ColorField } from "@/components/ui/fields/ColorField";
+import { ImageField } from "@/components/ui/fields/ImageField";
 import { LinkListField } from "@/components/ui/fields/LinkListField";
 import { ProductPickerField } from "@/components/ui/fields/ProductPickerField";
 import { RangeField } from "@/components/ui/fields/RangeField";
@@ -32,7 +33,6 @@ export function FormRenderer<Values>({
     switch (field.type) {
       case "text":
       case "textarea":
-      case "url":
         return (
           <TextField
             id={id}
@@ -40,6 +40,16 @@ export function FormRenderer<Values>({
             value={value as string}
             placeholder={field.placeholder}
             multiline={field.type === "textarea"}
+            onChange={handleChange}
+          />
+        );
+      case "image":
+        return (
+          <ImageField
+            id={id}
+            label={label}
+            value={value as string}
+            placeholder={field.placeholder}
             onChange={handleChange}
           />
         );
