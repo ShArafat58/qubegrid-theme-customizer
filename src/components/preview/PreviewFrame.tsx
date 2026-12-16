@@ -1,6 +1,6 @@
 import type { MouseEvent } from "react";
 import { previewModes, type PreviewMode } from "@/config/preview-modes";
-import { Storefront } from "./Storefront";
+import { Storefront, type StorefrontProps } from "./Storefront";
 
 function keepPreviewOpen(event: MouseEvent<HTMLElement>) {
   const link = (event.target as HTMLElement).closest("a");
@@ -9,7 +9,11 @@ function keepPreviewOpen(event: MouseEvent<HTMLElement>) {
   }
 }
 
-export function PreviewFrame({ mode }: { mode: PreviewMode }) {
+interface PreviewFrameProps extends StorefrontProps {
+  mode: PreviewMode;
+}
+
+export function PreviewFrame({ mode, ...storefrontProps }: PreviewFrameProps) {
   return (
     <main
       aria-label="Store preview"
@@ -20,7 +24,7 @@ export function PreviewFrame({ mode }: { mode: PreviewMode }) {
         style={{ maxWidth: previewModes[mode].width }}
         className="@container mx-auto h-full overflow-y-auto scroll-smooth rounded-2xl border border-line bg-white shadow-sm transition-[max-width] duration-500 ease-in-out"
       >
-        <Storefront />
+        <Storefront {...storefrontProps} />
       </div>
     </main>
   );

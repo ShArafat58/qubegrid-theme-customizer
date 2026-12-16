@@ -10,10 +10,7 @@ export function FeaturedProductsSection() {
     .slice(0, featuredProducts.productCount);
 
   return (
-    <section
-      id="featuredProducts"
-      className="scroll-mt-24 px-5 py-14 @2xl:px-10 @2xl:py-20"
-    >
+    <section className="px-5 py-14 @2xl:px-10 @2xl:py-20">
       <h2 className="rise-on-scroll text-2xl font-semibold tracking-tight wrap-anywhere @2xl:text-4xl">
         {featuredProducts.heading}
       </h2>
@@ -31,7 +28,7 @@ export function FeaturedProductsSection() {
                 />
               </div>
               <h3 className="mt-3 text-sm font-medium">{name}</h3>
-              <p className="mt-1 text-sm text-black/65">
+              <p className="mt-1 text-sm text-store-primary">
                 ৳{price.toLocaleString("en-US")}
               </p>
             </li>

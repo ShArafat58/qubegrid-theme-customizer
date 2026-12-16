@@ -16,7 +16,7 @@ export function StoreHeader() {
   ));
 
   return (
-    <header className="sticky top-0 z-10 bg-white">
+    <header className="bg-white">
       {header.showAnnouncement && (
         <p className="bg-store-primary px-4 py-2 text-center text-xs text-store-on-primary">
           {header.announcementText}

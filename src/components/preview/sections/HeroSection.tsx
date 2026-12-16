@@ -6,7 +6,6 @@ export function HeroSection() {
 
   return (
     <section
-      id="hero"
       style={{
         backgroundImage: `url(${JSON.stringify(hero.backgroundImageUrl)})`,
       }}
