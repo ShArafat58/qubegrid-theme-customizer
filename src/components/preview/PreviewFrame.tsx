@@ -34,16 +34,16 @@ export function PreviewFrame({ mode, ...storefrontProps }: PreviewFrameProps) {
     <main
       aria-label="Store preview"
       onClick={handleLinkClick}
-      className="min-h-0 min-w-0 flex-1 bg-canvas p-3 lg:p-6"
+      className="min-h-0 min-w-0 flex-1 bg-canvas md:p-3 lg:p-6"
     >
       <div
         ref={measureFrame}
         style={{ maxWidth }}
-        className="mx-auto h-full overflow-clip rounded-2xl border border-line bg-white shadow-sm transition-[max-width] duration-500 ease-in-out"
+        className="mx-auto h-full overflow-clip border-line max-md:max-w-none! md:rounded-2xl md:border bg-white shadow-sm transition-[max-width] duration-500 ease-in-out"
       >
         <div
           style={{ scale, width: `${100 / scale}%`, height: `${100 / scale}%` }}
-          className="@container origin-top-left overflow-y-auto scroll-smooth"
+          className="@container [container-type:size] origin-top-left overflow-y-auto scroll-smooth"
         >
           {frameWidth > 0 && <Storefront {...storefrontProps} />}
         </div>

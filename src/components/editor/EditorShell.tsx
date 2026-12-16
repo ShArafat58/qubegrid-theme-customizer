@@ -1,15 +1,14 @@
 import { useState } from "react";
 import { PreviewFrame } from "@/components/preview/PreviewFrame";
-import type { PreviewMode } from "@/config/preview-modes";
+import { usePreviewMode } from "@/hooks/usePreviewMode";
 import type { ThemeSection } from "@/types/theme";
 import { EditorToolbar } from "./EditorToolbar";
 import { SettingsPanel } from "./SettingsPanel";
 
 export function EditorShell() {
-  const [previewMode, setPreviewMode] = useState<PreviewMode>(() =>
-    window.innerWidth < 768 ? "mobile" : "desktop",
-  );
+  const [previewMode, setPreviewMode] = usePreviewMode();
   const [activeSection, setActiveSection] = useState<ThemeSection>("general");
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   const openSection = (section: ThemeSection) => {
     setActiveSection(section);
@@ -25,7 +24,9 @@ export function EditorShell() {
       <div className="flex min-h-0 flex-1 flex-col-reverse md:flex-row">
         <SettingsPanel
           activeSection={activeSection}
+          isSheetOpen={isSheetOpen}
           onSectionChange={openSection}
+          onSheetOpenChange={setIsSheetOpen}
         />
         <PreviewFrame
           mode={previewMode}

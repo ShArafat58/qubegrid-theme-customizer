@@ -1,15 +1,20 @@
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { Menu, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { useTheme } from "@/store/theme-context";
+import { StoreMobileMenu } from "./StoreMobileMenu";
 
 export function StoreHeader() {
   const { general, header } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const MenuIcon = isMenuOpen ? X : Menu;
 
   return (
-    <header className="bg-white">
+    <header
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setIsMenuOpen(false);
+      }}
+      className="bg-white"
+    >
       {header.showAnnouncement && (
         <p className="bg-store-primary px-4 py-2 text-center text-xs text-store-on-primary lining-nums">
           {header.announcementText}
@@ -45,32 +50,19 @@ export function StoreHeader() {
           <ShoppingBag size={20} aria-hidden />
           <button
             type="button"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-label="Open menu"
             aria-expanded={isMenuOpen}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            onClick={() => setIsMenuOpen(true)}
             className="cursor-pointer @2xl:hidden"
           >
-            <MenuIcon size={20} aria-hidden />
+            <Menu size={20} aria-hidden />
           </button>
         </div>
       </div>
-      {isMenuOpen && (
-        <nav
-          aria-label="Store mobile menu"
-          className="expand-down border-b border-black/10 px-5 @2xl:hidden"
-        >
-          {header.navItems.map(({ id, label, url }) => (
-            <a
-              key={id}
-              href={url}
-              onClick={() => setIsMenuOpen(false)}
-              className="block border-t border-black/10 py-3.5 first:border-t-0 hover:text-store-primary"
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-      )}
+      <StoreMobileMenu
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+      />
     </header>
   );
 }

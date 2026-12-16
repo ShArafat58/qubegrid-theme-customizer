@@ -15,7 +15,7 @@ export function HeroSection() {
           className="reveal-image size-full bg-cover bg-center"
         />
       </Reveal>
-      <div className="relative flex min-h-120 flex-col items-start justify-end gap-5 bg-linear-to-t from-store-primary/95 via-store-primary/75 to-store-primary/10 px-5 py-12 @2xl:min-h-136 @2xl:justify-center @2xl:bg-linear-to-r @2xl:px-10">
+      <div className="relative flex min-h-[min(30rem,60cqh)] flex-col items-start justify-end gap-5 bg-linear-to-t from-store-primary/95 via-store-primary/75 to-store-primary/10 px-5 py-12 @2xl:min-h-136 @2xl:justify-center @2xl:bg-linear-to-r @2xl:px-10">
         <Reveal delay={150}>
           <h2 className="max-w-lg text-4xl font-semibold tracking-tight text-balance wrap-anywhere @2xl:text-6xl">
             {hero.heading}
