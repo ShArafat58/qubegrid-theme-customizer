@@ -4,9 +4,24 @@ export type PreviewMode = "desktop" | "tablet" | "mobile";
 
 export const previewModes: Record<
   PreviewMode,
-  { label: string; width: string; icon: LucideIcon }
+  { label: string; maxWidth: string; layoutWidth: number; icon: LucideIcon }
 > = {
-  desktop: { label: "Desktop", width: "100%", icon: Monitor },
-  tablet: { label: "Tablet", width: "768px", icon: Tablet },
-  mobile: { label: "Mobile", width: "390px", icon: Smartphone },
+  desktop: {
+    label: "Desktop",
+    maxWidth: "100%",
+    layoutWidth: 1024,
+    icon: Monitor,
+  },
+  tablet: {
+    label: "Tablet",
+    maxWidth: "768px",
+    layoutWidth: 768,
+    icon: Tablet,
+  },
+  mobile: {
+    label: "Mobile",
+    maxWidth: "390px",
+    layoutWidth: 390,
+    icon: Smartphone,
+  },
 };

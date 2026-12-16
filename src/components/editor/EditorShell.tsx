@@ -6,7 +6,9 @@ import { EditorToolbar } from "./EditorToolbar";
 import { SettingsPanel } from "./SettingsPanel";
 
 export function EditorShell() {
-  const [previewMode, setPreviewMode] = useState<PreviewMode>("desktop");
+  const [previewMode, setPreviewMode] = useState<PreviewMode>(() =>
+    window.innerWidth < 768 ? "mobile" : "desktop",
+  );
   const [activeSection, setActiveSection] = useState<ThemeSection>("general");
 
   const openSection = (section: ThemeSection) => {
@@ -20,7 +22,7 @@ export function EditorShell() {
         previewMode={previewMode}
         onPreviewModeChange={setPreviewMode}
       />
-      <div className="flex min-h-0 flex-1 flex-col-reverse lg:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col-reverse md:flex-row">
         <SettingsPanel
           activeSection={activeSection}
           onSectionChange={openSection}

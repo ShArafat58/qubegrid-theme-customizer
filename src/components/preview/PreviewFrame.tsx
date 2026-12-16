@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import { useCallback, useState, type MouseEvent } from "react";
 import { replayReveals } from "@/components/animation/Reveal";
 import { previewModes, type PreviewMode } from "@/config/preview-modes";
 import { Storefront, type StorefrontProps } from "./Storefront";
@@ -17,6 +17,19 @@ interface PreviewFrameProps extends StorefrontProps {
 }
 
 export function PreviewFrame({ mode, ...storefrontProps }: PreviewFrameProps) {
+  const { maxWidth, layoutWidth } = previewModes[mode];
+  const [frameWidth, setFrameWidth] = useState(0);
+  const scale = Math.min(1, (frameWidth || layoutWidth) / layoutWidth);
+
+  const measureFrame = useCallback((frame: HTMLElement | null) => {
+    if (!frame) return;
+    const observer = new ResizeObserver(([entry]) =>
+      setFrameWidth(entry.contentRect.width),
+    );
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main
       aria-label="Store preview"
@@ -24,10 +37,16 @@ export function PreviewFrame({ mode, ...storefrontProps }: PreviewFrameProps) {
       className="min-h-0 min-w-0 flex-1 bg-canvas p-3 lg:p-6"
     >
       <div
-        style={{ maxWidth: previewModes[mode].width }}
-        className="@container mx-auto h-full overflow-y-auto scroll-smooth rounded-2xl border border-line bg-white shadow-sm transition-[max-width] duration-500 ease-in-out"
+        ref={measureFrame}
+        style={{ maxWidth }}
+        className="mx-auto h-full overflow-clip rounded-2xl border border-line bg-white shadow-sm transition-[max-width] duration-500 ease-in-out"
       >
-        <Storefront {...storefrontProps} />
+        <div
+          style={{ scale, width: `${100 / scale}%`, height: `${100 / scale}%` }}
+          className="@container origin-top-left overflow-y-auto scroll-smooth"
+        >
+          {frameWidth > 0 && <Storefront {...storefrontProps} />}
+        </div>
       </div>
     </main>
   );
