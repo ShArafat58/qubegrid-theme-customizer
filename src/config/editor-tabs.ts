@@ -43,7 +43,7 @@ export const editorTabs: EditorTab[] = [
   {
     id: "footer",
     label: "Footer",
-    description: "Update the description, social links, and copyright.",
+    description: "Update the description, contact details, and social links.",
     icon: PanelBottom,
   },
 ];

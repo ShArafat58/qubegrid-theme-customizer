@@ -6,11 +6,8 @@ import {
 } from "next/font/google";
 import type { StoreFontId } from "@/types/theme";
 
-const dmSans = DM_Sans({ subsets: ["latin"] });
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  preload: false,
-});
+const dmSans = DM_Sans({ subsets: ["latin"], preload: false });
+const playfairDisplay = Playfair_Display({ subsets: ["latin"] });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], preload: false });
 const hindSiliguri = Hind_Siliguri({
   subsets: ["bengali", "latin"],

@@ -35,6 +35,9 @@ export function ProductPickerField({
       <legend className="field-label">
         {label} ({selectedIds.length} selected, {shownCount} shown)
       </legend>
+      <p className="mb-2 text-sm text-muted">
+        Select a product to add it to your store.
+      </p>
       <ul className="space-y-1">
         {products.map(({ id, name, price, image }) => (
           <li key={id}>

@@ -101,6 +101,9 @@ export const editorFields: {
   ],
   footer: [
     { type: "textarea", name: "description", label: "Description" },
+    { type: "text", name: "address", label: "Address" },
+    { type: "text", name: "phone", label: "Phone" },
+    { type: "text", name: "email", label: "Email" },
     {
       type: "links",
       name: "socialLinks",

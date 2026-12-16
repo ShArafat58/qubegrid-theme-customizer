@@ -45,6 +45,9 @@ export interface FeaturedProductsSettings {
 
 export interface FooterSettings {
   description: string;
+  address: string;
+  phone: string;
+  email: string;
   socialLinks: LinkItem[];
   copyright: string;
 }

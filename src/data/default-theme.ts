@@ -5,7 +5,7 @@ export const defaultTheme: Theme = {
     storeName: "Aranya",
     primaryColor: "#1f3d36",
     secondaryColor: "#f3e9dc",
-    font: "dm-sans",
+    font: "playfair-display",
   },
   header: {
     logoUrl: "",
@@ -28,17 +28,19 @@ export const defaultTheme: Theme = {
   featuredProducts: {
     enabled: true,
     heading: "This week's favourites",
-    productCount: 4,
+    productCount: 3,
     productIds: [
       "ivory-linen-tee",
       "sky-band-collar-shirt",
-      "everyday-tote",
       "amber-wool-sweater",
     ],
   },
   footer: {
     description:
       "A small clothing studio in Dhaka, making everyday pieces in small batches.",
+    address: "Level 2, 14 Lake Road, Dhanmondi, Dhaka 1205",
+    phone: "+880 1700 000000",
+    email: "hello@aranya.example",
     socialLinks: [
       {
         id: "social-facebook",
@@ -49,6 +51,11 @@ export const defaultTheme: Theme = {
         id: "social-instagram",
         label: "Instagram",
         url: "https://instagram.com",
+      },
+      {
+        id: "social-youtube",
+        label: "YouTube",
+        url: "https://youtube.com",
       },
     ],
     copyright: "© 2026 Aranya. All rights reserved.",

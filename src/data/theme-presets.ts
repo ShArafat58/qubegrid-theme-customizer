@@ -11,7 +11,7 @@ export const themePresets: ThemePreset[] = [
     values: {
       primaryColor: "#1f3d36",
       secondaryColor: "#f3e9dc",
-      font: "dm-sans",
+      font: "playfair-display",
     },
   },
   {
