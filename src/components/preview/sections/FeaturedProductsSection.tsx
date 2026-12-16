@@ -18,7 +18,7 @@ export function FeaturedProductsSection() {
         {featuredProducts.heading}
       </h2>
       {visibleProducts.length > 0 ? (
-        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 @4xl:grid-cols-4 @4xl:gap-x-6">
+        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 @3xl:grid-cols-4 @3xl:gap-x-6">
           {visibleProducts.map(({ id, name, price, image }) => (
             <li key={id} className="rise-on-scroll group">
               <div className="relative aspect-4/5 overflow-hidden rounded-xl bg-store-secondary">

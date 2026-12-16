@@ -1,8 +1,5 @@
 export type StoreFontId =
-  | "dm-sans"
-  | "playfair-display"
-  | "space-grotesk"
-  | "hind-siliguri";
+  "dm-sans" | "playfair-display" | "space-grotesk" | "hind-siliguri";
 
 export interface LinkItem {
   id: string;

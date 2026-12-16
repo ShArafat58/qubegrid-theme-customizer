@@ -1,6 +1,5 @@
-"use client";
-
 import type { MouseEvent } from "react";
+import { previewModes, type PreviewMode } from "@/config/preview-modes";
 import { Storefront } from "./Storefront";
 
 function keepPreviewOpen(event: MouseEvent<HTMLElement>) {
@@ -10,14 +9,17 @@ function keepPreviewOpen(event: MouseEvent<HTMLElement>) {
   }
 }
 
-export function PreviewFrame() {
+export function PreviewFrame({ mode }: { mode: PreviewMode }) {
   return (
     <main
       aria-label="Store preview"
       onClick={keepPreviewOpen}
       className="min-h-0 min-w-0 flex-1 bg-canvas p-3 lg:p-6"
     >
-      <div className="@container h-full overflow-y-auto scroll-smooth rounded-2xl border border-line bg-white shadow-sm">
+      <div
+        style={{ maxWidth: previewModes[mode].width }}
+        className="@container mx-auto h-full overflow-y-auto scroll-smooth rounded-2xl border border-line bg-white shadow-sm transition-[max-width] duration-500 ease-in-out"
+      >
         <Storefront />
       </div>
     </main>

@@ -37,10 +37,7 @@ export function StoreHeader() {
             {general.storeName}
           </span>
         )}
-        <nav
-          aria-label="Store menu"
-          className="hidden gap-8 text-sm @2xl:flex"
-        >
+        <nav aria-label="Store menu" className="hidden gap-8 text-sm @2xl:flex">
           {navLinks}
         </nav>
         <div className="flex items-center gap-4">

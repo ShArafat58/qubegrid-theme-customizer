@@ -1,5 +1,3 @@
-"use client";
-
 import type { ComponentType } from "react";
 import { getThemeStyles } from "@/lib/theme-styles";
 import { useTheme } from "@/store/theme-context";
