@@ -3,6 +3,8 @@ import { replayReveals } from "@/components/animation/Reveal";
 import { previewModes, type PreviewMode } from "@/config/preview-modes";
 import { Storefront, type StorefrontProps } from "./Storefront";
 
+export const PREVIEW_ID = "store-preview";
+
 function handleLinkClick(event: MouseEvent<HTMLElement>) {
   const url = (event.target as HTMLElement).closest("a")?.getAttribute("href");
   if (url == null) return;
@@ -42,6 +44,7 @@ export function PreviewFrame({ mode, ...storefrontProps }: PreviewFrameProps) {
         className="mx-auto h-full overflow-clip border-line max-md:max-w-none! md:rounded-2xl md:border bg-white shadow-sm transition-[max-width] duration-500 ease-in-out"
       >
         <div
+          id={PREVIEW_ID}
           style={{ scale, width: `${100 / scale}%`, height: `${100 / scale}%` }}
           className="@container [container-type:size] origin-top-left overflow-y-auto scroll-smooth"
         >

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { PreviewFrame } from "@/components/preview/PreviewFrame";
+import { replayReveals } from "@/components/animation/Reveal";
+import { PREVIEW_ID, PreviewFrame } from "@/components/preview/PreviewFrame";
 import { usePreviewMode } from "@/hooks/usePreviewMode";
 import type { ThemeSection } from "@/types/theme";
 import { EditorToolbar } from "./EditorToolbar";
@@ -15,11 +16,22 @@ export function EditorShell() {
     document.getElementById(section)?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const returnToStart = () => {
+    setActiveSection("general");
+    setIsSheetOpen(false);
+
+    const preview = document.getElementById(PREVIEW_ID);
+    if (!preview) return;
+    preview.scrollTo({ top: 0, behavior: "smooth" });
+    replayReveals(preview);
+  };
+
   return (
     <div className="flex h-dvh flex-col">
       <EditorToolbar
         previewMode={previewMode}
         onPreviewModeChange={setPreviewMode}
+        onHomeClick={returnToStart}
       />
       <div className="flex min-h-0 flex-1 flex-col-reverse md:flex-row">
         <SettingsPanel
