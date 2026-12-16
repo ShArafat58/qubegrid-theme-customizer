@@ -2,13 +2,14 @@
 
 import { Tabs } from "radix-ui";
 import { editorTabs } from "@/config/editor-tabs";
+import { SectionForm } from "./SectionForm";
 
 export function SettingsPanel() {
   return (
     <Tabs.Root
       defaultValue={editorTabs[0].id}
       orientation="vertical"
-      className="flex min-h-0 flex-1 flex-col border-line bg-surface max-lg:border-t lg:w-96 lg:flex-none lg:flex-row lg:border-r"
+      className="flex min-h-0 flex-1 flex-col border-line bg-surface max-lg:border-t lg:w-104 lg:flex-none lg:flex-row lg:border-r"
     >
       <Tabs.List
         aria-label="Store sections"
@@ -33,7 +34,8 @@ export function SettingsPanel() {
         >
           <div className="rise-in">
             <h2 className="text-lg font-semibold">{label}</h2>
-            <p className="mt-1 text-sm text-muted">{description}</p>
+            <p className="mt-1 mb-6 text-sm text-muted">{description}</p>
+            <SectionForm section={id} />
           </div>
         </Tabs.Content>
       ))}
