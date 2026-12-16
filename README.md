@@ -2,6 +2,8 @@
 
 A theme editor for ecommerce stores. Change the colors, fonts, text, and sections of a storefront on the left, and watch the store update on the right.
 
+**[Open the live demo](https://qubegrid-theme-customizer-delta.vercel.app/)**
+
 Built with Next.js App Router, React, TypeScript, and Tailwind CSS. There is no backend: the app uses mock data and saves your theme in the browser.
 
 ![Theme customizer with the General tab open next to the store preview](docs/screenshots/editor.jpg)
