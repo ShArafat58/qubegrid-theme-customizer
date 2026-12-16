@@ -4,20 +4,17 @@ import { useTheme } from "@/store/theme-context";
 
 const SAVE_DELAY_MS = 400;
 
-export type SaveStatus = "saving" | "saved" | "failed";
-
-export function useAutosave(): SaveStatus {
+export function useAutosave() {
   const theme = useTheme();
-  const [lastSave, setLastSave] = useState({ theme, succeeded: true });
+  const [hasFailed, setHasFailed] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(
-      () => setLastSave({ theme, succeeded: saveTheme(theme) }),
+      () => setHasFailed(!saveTheme(theme)),
       SAVE_DELAY_MS,
     );
     return () => clearTimeout(timer);
   }, [theme]);
 
-  if (lastSave.theme !== theme) return "saving";
-  return lastSave.succeeded ? "saved" : "failed";
+  return { hasFailed };
 }
