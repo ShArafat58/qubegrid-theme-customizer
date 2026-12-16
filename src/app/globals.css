@@ -15,6 +15,7 @@
   --color-surface: #fffcf5;
   --color-canvas: #f1eadb;
   --color-line: #e5dccb;
+  --color-scrollbar: #cdc2ab;
   --color-ink: #1f2421;
   --color-muted: #666a60;
   --color-accent: #2a7560;
@@ -27,6 +28,11 @@
 }
 
 @layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar) transparent;
+  }
+
   body {
     @apply bg-cream font-sans text-ink antialiased;
   }

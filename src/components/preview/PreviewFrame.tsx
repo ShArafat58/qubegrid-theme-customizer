@@ -1,12 +1,15 @@
 import type { MouseEvent } from "react";
+import { replayReveals } from "@/components/animation/Reveal";
 import { previewModes, type PreviewMode } from "@/config/preview-modes";
 import { Storefront, type StorefrontProps } from "./Storefront";
 
-function keepPreviewOpen(event: MouseEvent<HTMLElement>) {
-  const link = (event.target as HTMLElement).closest("a");
-  if (link && !link.getAttribute("href")?.startsWith("#")) {
-    event.preventDefault();
-  }
+function handleLinkClick(event: MouseEvent<HTMLElement>) {
+  const url = (event.target as HTMLElement).closest("a")?.getAttribute("href");
+  if (url == null) return;
+
+  const section = url.startsWith("#") && document.getElementById(url.slice(1));
+  if (section) replayReveals(section);
+  else event.preventDefault();
 }
 
 interface PreviewFrameProps extends StorefrontProps {
@@ -17,7 +20,7 @@ export function PreviewFrame({ mode, ...storefrontProps }: PreviewFrameProps) {
   return (
     <main
       aria-label="Store preview"
-      onClick={keepPreviewOpen}
+      onClick={handleLinkClick}
       className="min-h-0 min-w-0 flex-1 bg-canvas p-3 lg:p-6"
     >
       <div
